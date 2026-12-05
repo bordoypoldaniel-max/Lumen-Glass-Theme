@@ -1,0 +1,110 @@
+{
+  "id": "lumen-glass-theme",
+  "name": "Lumen Glass",
+  "type": "theme",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "3.0.0",
+  "author": {
+    "name": "Pol Daniel Bordoy"
+  },
+  "description": "Apple Liquid Glass × Material You × Pixel OS rebuild of Aura, now with a Canvas shell: a translation layer that re-presents LastWave's real UI.",
+  "tags": [
+    "adaptive-color",
+    "canvas-layout",
+    "custom-ui",
+    "dark",
+    "glass",
+    "liquid-glass",
+    "material-you",
+    "mini-player",
+    "reactive",
+    "visualizer"
+  ],
+  "previews": [
+    "preview.jpg"
+  ],
+  "swatch": [
+    "#1d060d",
+    "#33121f",
+    "#f7a8c8",
+    "#ffffff"
+  ],
+  "variants": [
+    {
+      "id": "burgundy",
+      "name": "Burgundy",
+      "swatch": [
+        "#1d060d",
+        "#33121f",
+        "#f7a8c8"
+      ]
+    },
+    {
+      "id": "glacier",
+      "name": "Glacier",
+      "swatch": [
+        "#061017",
+        "#10222f",
+        "#a5d5f2"
+      ]
+    },
+    {
+      "id": "orange",
+      "name": "Cosmic Orange",
+      "swatch": [
+        "#1a0c02",
+        "#331906",
+        "#f5b06a"
+      ]
+    },
+    {
+      "id": "night",
+      "name": "Night Sky",
+      "swatch": [
+        "#040815",
+        "#0c1731",
+        "#9db8ee"
+      ]
+    },
+    {
+      "id": "sage",
+      "name": "Sage",
+      "swatch": [
+        "#080f0a",
+        "#152219",
+        "#b7d4c0"
+      ]
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "swatch": [
+        "#0d0716",
+        "#1d1231",
+        "#d4c4f2"
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "Light Gold",
+      "swatch": [
+        "#171004",
+        "#2d2109",
+        "#ecd9a4"
+      ]
+    },
+    {
+      "id": "adaptive",
+      "name": "Adaptive",
+      "swatch": [
+        "#120610",
+        "#261021",
+        "#f2b8d4"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-05",
+  "entry": "theme.css",
+  "script": "theme.js"
+}
