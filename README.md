@@ -20,7 +20,7 @@ Needs LastWave 3.0.0 or newer.
 - **Ambient orbs** — two slow, blurred colour fields floating behind the app, tinted by the current finish (toggle with **Alt+O**).
 - **Clear ↔ Tint slider** — one dial on the Lumen Lens deck that morphs every glass surface from near-invisible (16) to frosted tinted (74), just like iOS 26's material control.
 
-## Canvas shell (new in 1.1.0)
+## Canvas shell (new in 1.0.0)
 
 A translation layer that re-presents LastWave's real UI as the Liquid Glass canvas design. Nothing is replaced: the app keeps its own navigation, search, queue and synced lyrics. The theme restyles the live shell through LastWave's tokens and `data-lw` hooks (the same approach Better UI uses), and adds only the few pieces CSS can't make. The app's hairline divider lines are switched off in this mode — the floating panes carry their own rims.
 
