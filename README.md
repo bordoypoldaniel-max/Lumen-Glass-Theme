@@ -4,7 +4,6 @@ Apple **Liquid Glass** × **Material You** × **Pixel OS** theme for LastWave De
 
 <img width="2560" height="1600" alt="preview" src="https://github.com/user-attachments/assets/fbeb1ee0-3544-43bf-8a6b-de139dd7db5a" />
 
- 
 ## Install
 
 1. In LastWave open **Settings → Plugins → Install Local Plugin**.
@@ -15,6 +14,7 @@ Needs LastWave 3.0.0 or newer.
 
 ## What it looks like
 
+- **Startup splash** — on launch, the Lumen Glass mark springs in on a floating glass card over the active finish's colour field, with pulsing EQ bars, then dissolves into the app (skipped under Reduced Motion or Performance Mode).
 - **Liquid Glass material** — deep `blur + saturate + contrast` lenses with convex perimeter highlights, chromatic inner rims and spring-physics hover states on every panel, the dock and both players.
 - **Pointer-reactive specular sheen** — a soft light spot follows your cursor across the whole window, like glass catching a real light source.
 - **Ambient orbs** — two slow, blurred colour fields floating behind the app, tinted by the current finish (toggle with **Alt+O**).
@@ -69,4 +69,17 @@ When the Mini Player window opens, Lumen Glass replaces its contents with a wide
 - Reduced Motion disables animation; Performance Mode pauses ambient effects and the visualiser.
 - Adaptive colour sampling falls back to the track accent when artwork cannot be sampled.
 - Native menus and popovers use the active finish palette; palette notifications stay clear of the player controls.
+
+## Uninstall
+
+1. In LastWave open **Settings → Plugins**.
+2. Find **Lumen Glass** and click **Remove / Uninstall**.
+3. The theme cleans up after itself on unload: injected UI is removed, app tokens are restored and window decorations are put back, so a restart is enough to return to stock LastWave.
+
+## Troubleshooting
+
+- **Shortcuts (Alt+L / Alt+S / Alt+O / Alt+K) do nothing** — they are ignored while you are typing in a text field. Click somewhere outside the field first.
+- **The Lumen Lens deck did not appear** — press **Alt+L** to toggle it, or use the sparkle button in the player bar.
+- **Mini Player looks unchanged** — the app's native mini player stays visible as a fallback if the theme script can't mount; reload the theme from Settings → Plugins.
+- **Colours don't match the cover art in Adaptive** — artwork without a readable seed colour falls back to the track's accent colour.
 

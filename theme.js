@@ -1167,7 +1167,40 @@ function vizFrame() {
 }
 
 let toastEl = null;
-let toastTimer = null;
+let toastTimer = null;const BOOT_WAVE =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 12h2M7 7v10M11 4v16M15 8v8M19 10v4"/></svg>';
+
+let bootEl = null;
+let bootTimer = null;
+
+function destroyBootSplash() {
+  clearTimeout(bootTimer);
+  bootTimer = null;
+  bootEl?.remove();
+  bootEl = null;
+}
+
+function ensureBootSplash() {
+  if (bootEl || isMiniPlayerActive()) return;
+  const instant = reduceMotion || perfMode();
+  bootEl = document.createElement('div');
+  bootEl.id = 'lumen-boot';
+  bootEl.className = 'lumen-boot' + (instant ? ' is-instant' : '');
+  bootEl.setAttribute('aria-hidden', 'true');
+  bootEl.innerHTML = `
+    <div class="lumen-boot-card">
+      <div class="lumen-boot-mark">${BOOT_WAVE}</div>
+      <div class="lumen-boot-word">Lumen Glass</div>
+      <div class="lumen-boot-sub">LastWave Desktop</div>
+      <div class="lumen-boot-eq"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>`;
+  document.body.appendChild(bootEl);
+  const life = instant ? 300 : 1900;
+  bootTimer = setTimeout(() => {
+    bootEl?.classList.add('is-leaving');
+    bootTimer = setTimeout(destroyBootSplash, instant ? 100 : 460);
+  }, life);
+}
 
 function showToast(msg) {
   if (!toastEl || !document.body.contains(toastEl)) {
@@ -1177,7 +1210,7 @@ function showToast(msg) {
     toastEl.style.cssText = [
       'position:fixed', 'top:18px', 'left:50%', 'transform:translateX(-50%)',
       'z-index:120', 'padding:9px 18px', 'border-radius:9999px',
-      'font:600 12px/1.4 inherit', 'color:var(--lumen-text,#f5f5f7)',
+      'font-family:inherit', 'font-size:12px', 'font-weight:600', 'line-height:1.4', 'color:var(--lumen-text,#f5f5f7)',
       'background:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.05))',
       'backdrop-filter:blur(18px) saturate(200%)', '-webkit-backdrop-filter:blur(18px) saturate(200%)',
       'border:1px solid rgba(255,255,255,0.24)',
@@ -1618,6 +1651,7 @@ function destroyCc() {
 document.documentElement.style.setProperty('--lumen-glass-alpha', (state.clarity / 100).toFixed(2));
 pushSkinToApp();
 applyFinish(false);
+ensureBootSplash();
 applyLayout(false);
 syncTrackUI();
 rafId = requestAnimationFrame(vizFrame);
@@ -1827,6 +1861,7 @@ return () => {
   document.getElementById('lumen-specular-layer')?.remove();
   document.getElementById('lumen-metaball-defs')?.remove();
   document.getElementById('lumen-toast')?.remove();
+  destroyBootSplash();
   const rootStyle = document.documentElement.style;
   for (const prop of [
     '--lumen-bass-level',
