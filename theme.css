@@ -1941,6 +1941,31 @@ body.lumen-compact-docked:not(.lumen-in-mini-player) .lumen-clarity {
 .lumen-rail-card p { margin: 0; font: 400 11px/1.45 var(--lw-font-family, system-ui); color: var(--lumen-text-subtle); }
 .rail:not(.expanded) .lumen-rail-card { display: none; }
 
+/* ---------- Rail collapse / expand polish ---------- */
+
+/* Text is revealed by the rail growing, never re-wrapped or truncated mid-resize. */
+:root[data-lumen-shell="canvas"] .rail .rail-item,
+:root[data-lumen-shell="canvas"] .rail .rail-item > *,
+:root[data-lumen-shell="canvas"] .rail.expanded .rail-scroll > .rail-group::before,
+.lumen-brand-text,
+.lumen-brand-name,
+.lumen-brand-sub { white-space: nowrap; }
+:root[data-lumen-rail-anim] .rail .rail-item > * { text-overflow: clip !important; }
+:root[data-lumen-shell="canvas"] .rail.expanded .rail-scroll > .rail-group::before { overflow: hidden; }
+
+/* While the rail is resizing (flagged by theme.js) skip the expensive backdrop blurs
+   and pause the ambient orbs; both come back the moment the transition ends. */
+:root[data-lumen-rail-anim][data-lumen-shell="canvas"] :is(
+  [data-lw="sidebar"].rail,
+  [data-lw="main-stage"],
+  .shell-panel > *,
+  .lumen-tonal
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-lumen-rail-anim] .lumen-ambient-orb { animation-play-state: paused !important; }
+
 :root[data-lumen-shell="canvas"] [data-lw="main-stage"] {
   margin: var(--lumen-pane-gap);
   border-radius: var(--lumen-pane-radius);
@@ -2217,9 +2242,25 @@ body.lumen-in-mini-player .lumen-cc { display: none !important; }
   background: transparent;
 }
 
-:root[data-lumen-shell="canvas"] [data-lw="main-stage"],
-:root[data-lumen-shell="canvas"] [data-lw="main-stage"] * {
+:root[data-lumen-shell="canvas"] [data-lw="main-stage"] {
+  /* auto, not stable: a reserved gutter leaves a dead strip beside pages that never
+     scroll (Lyrics), so the page frame stopped short of the pane's rounded edge. */
+  scrollbar-gutter: auto;
+}
+:root[data-lumen-shell="canvas"] [data-lw="main-stage"] :is(.overflow-auto, .overflow-y-auto, .overflow-scroll, .overflow-y-scroll) {
   scrollbar-gutter: stable;
+}
+/* A stable gutter on overflow:hidden wrappers (cover art, rounded frames) steals
+   ~12px per nesting level and leaves the image short of its frame. Never reserve
+   one on clipping boxes or on anything that directly wraps media. */
+:root[data-lumen-shell="canvas"] [data-lw="main-stage"] :is(
+  [data-lw="artwork"],
+  [class*="overflow-hidden"],
+  [style*="overflow: hidden"],
+  [style*="overflow:hidden"],
+  :has(> img, > picture, > video, > canvas)
+) {
+  scrollbar-gutter: auto !important;
 }
 :root[data-lumen-shell="canvas"] [data-lw="main-stage"]::-webkit-scrollbar,
 :root[data-lumen-shell="canvas"] [data-lw="main-stage"] *::-webkit-scrollbar {

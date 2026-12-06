@@ -1688,6 +1688,63 @@ function tagSearchPopover() {
   if (found && !found.hasAttribute('data-lumen-popover')) found.setAttribute('data-lumen-popover', '');
 }
 
+/* Rail resize guard: while the side rail animates its width, the heavy backdrop
+   blurs are re-rasterised every frame (dropped frames). Flag the root for the
+   duration so the stylesheet can drop them, then restore them. */
+const RAIL_ANIM_ATTR = 'data-lumen-rail-anim';
+const RAIL_PROPS = new Set(['width', 'min-width', 'max-width', 'flex-basis', 'grid-template-columns', 'margin-left', 'margin-inline-start']);
+let railAnimTimer = 0;
+let railWatchEl = null;
+let railWatchObs = null;
+let railWasExpanded = null;
+
+function endRailAnim() {
+  clearTimeout(railAnimTimer);
+  railAnimTimer = 0;
+  document.documentElement.removeAttribute(RAIL_ANIM_ATTR);
+}
+
+function beginRailAnim(ms) {
+  if (disposed) return;
+  document.documentElement.setAttribute(RAIL_ANIM_ATTR, 'true');
+  clearTimeout(railAnimTimer);
+  railAnimTimer = setTimeout(endRailAnim, ms);
+}
+
+function onRailTransition(e) {
+  if (!RAIL_PROPS.has(e.propertyName)) return;
+  const t = e.target;
+  if (!(t instanceof Element) || !t.matches('[data-lw="sidebar"].rail')) return;
+  const finished = e.type === 'transitionend' || e.type === 'transitioncancel';
+  beginRailAnim(finished ? 80 : 700);
+}
+
+function watchRail() {
+  const rail = document.querySelector('[data-lw="sidebar"].rail');
+  if (rail === railWatchEl) return;
+  railWatchObs?.disconnect();
+  railWatchObs = null;
+  railWatchEl = rail;
+  if (!rail) return;
+  railWasExpanded = rail.classList.contains('expanded');
+  railWatchObs = new MutationObserver(() => {
+    const now = rail.classList.contains('expanded');
+    if (now === railWasExpanded) return;
+    railWasExpanded = now;
+    beginRailAnim(450);
+  });
+  railWatchObs.observe(rail, { attributes: true, attributeFilter: ['class'] });
+}
+
+const RAIL_EVENTS = ['transitionrun', 'transitionstart', 'transitionend', 'transitioncancel'];
+RAIL_EVENTS.forEach((t) => document.addEventListener(t, onRailTransition, true));
+cleanups.push(() => {
+  RAIL_EVENTS.forEach((t) => document.removeEventListener(t, onRailTransition, true));
+  railWatchObs?.disconnect();
+  railWatchObs = railWatchEl = null;
+  endRailAnim();
+});
+
 const shellObserver = new MutationObserver(() => {
   if (shellCheckQueued) return;
   shellCheckQueued = true;
@@ -1695,6 +1752,7 @@ const shellObserver = new MutationObserver(() => {
     shellCheckQueued = false;
     if (disposed) return;
     tagSearchPopover();
+    watchRail();
     const miniNow = isMiniPlayerActive();
     const wasMini = document.body.classList.contains('lumen-in-mini-player');
     const missingPiece = miniNow ? !miniEl : Boolean(state.deckVisible) && !deckEl;
@@ -1715,6 +1773,7 @@ const shellObserver = new MutationObserver(() => {
   });
 });
 shellObserver.observe(document.body, { childList: true, subtree: true });
+watchRail();
 cleanups.push(() => shellObserver.disconnect());
 
 if (LastWave?.ui?.registerPlayerBarControl) {
